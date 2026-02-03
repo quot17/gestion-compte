@@ -130,7 +130,7 @@
                                 </div>
                             </div>
                         </div>
-                        <h5>Compteur</h5>
+                        <h5>Compteur (en heures) </h5>
                         <div class="row valign-wrapper">
                             <div class="input-field col s3">
                                 {{ form_widget(form.compteurgt) }}
@@ -244,6 +244,9 @@
                         {% endif %}
                         {% if not member.mainBeneficiary.user.isEnabled %}
                             <i class="material-icons" title="Compte pas encore activé">{{ user_account_not_enabled_material_icon }}</i>
+                        {% endif %}
+                        {% if member.notes is not empty %}
+                            <i class="material-icons" title="A des notes ({{ member.notes|length }})">note</i>
                         {% endif %}
                     </td>
                     <td>

@@ -150,6 +150,7 @@ services:
                 - { name: kernel.event_listener, event: code.new, method: onCodeNew }
                 - { name: kernel.event_listener, event: shift.booked, method: onShiftBooked }
                 - { name: kernel.event_listener, event: shift.deleted, method: onShiftDeleted }
+                - { name: kernel.event_listener, event: shift.freed, method: onShiftFreed }
                 - { name: kernel.event_listener, event: member.cycle.start, method: onMemberCycleStart }
                 - { name: kernel.event_listener, event: member.cycle.half, method: onMemberCycleHalf }
                 - { name: kernel.event_listener, event: member.created, method: onMemberCreated }
@@ -186,6 +187,7 @@ services:
                 - "@doctrine.orm.entity_manager"
                 - '@beneficiary_service'
                 - '@membership_service'
+                - '@event_dispatcher'
                 - "%due_duration_by_cycle%"
                 - "%min_shift_duration%"
                 - "%new_users_start_as_beginner%"
@@ -270,3 +272,8 @@ services:
                 - { name: doctrine.event_listener, event: prePersist }
                 - { name: kernel.event_listener, event: kernel.request, method: forcePasswordChange }
                 - { name: kernel.event_listener, event: fos_user.user.password_changed, method: onPasswordChanged }
+
+    doctrine.fixtures.purger.orm_purger_factory:
+      class: AppBundle\DataFixtures\Purger\CustomPurgerFactory
+      tags:
+        - { name: doctrine.fixtures.purger_factory, alias: default }

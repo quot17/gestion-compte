@@ -91,7 +91,7 @@ class DefaultController extends Controller
                         else {
                             $session->getFlashBag()->add('warning',
                                 'Ton adhésion expire dans ' . $remainingDays . ' jours.<br>' .
-                                'Tu peux ré-adhérer en ligne par carte bancaire ou bien au bureau des membres par chèque, espèce ou ' .
+                                'Tu peux ré-adhérer en ligne par carte bancaire ou bien au bureau des membres par chèque, virement ou ' .
                                 $this->getParameter('local_currency_name') .
                                 '.');
                         }
@@ -113,7 +113,8 @@ class DefaultController extends Controller
         }
 
         $eventsFuture = $em->getRepository('AppBundle:Event')->findFutures();
-        $dynamicContent = $em->getRepository('AppBundle:DynamicContent')->findOneByCode("HOME")->getContent();
+        $dynamicContentEntity = $em->getRepository('AppBundle:DynamicContent')->findOneByCode("HOME");
+        $dynamicContent = $dynamicContentEntity ? $dynamicContentEntity->getContent() : '';
 
         return $this->render('default/index.html.twig', [
             'events' => $eventsFuture,
